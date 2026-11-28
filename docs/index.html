@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD-Synth — wavetable synth firmware for M5Stack Cardputer ADV</title>
+  <meta name="description" content="MD-Synth is closed-source wavetable synth firmware for the M5Stack Cardputer ADV: three-layer oscillators, effects, and USB and BLE MIDI. Official binary only; no source code.">
+  <meta name="keywords" content="MD-Synth, MothTrio, M5Stack, Cardputer ADV, ESP32-S3, wavetable, synth, BLE MIDI, USB MIDI, firmware">
+  <meta name="author" content="Chris Kay">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://shard76-dark.github.io/MD-Synth-Cardputer-ADV/">
+  <meta name="theme-color" content="#16181a">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MD-Synth">
+  <meta property="og:title" content="MD-Synth — wavetable synth for M5Stack Cardputer ADV">
+  <meta property="og:description" content="Closed-source wavetable synth firmware for the M5Stack Cardputer ADV: three-layer oscillators, effects, and USB and BLE MIDI. Official binary only.">
+  <meta property="og:url" content="https://shard76-dark.github.io/MD-Synth-Cardputer-ADV/">
+  <meta property="og:image" content="https://shard76-dark.github.io/MD-Synth-Cardputer-ADV/md-synth-splash.png">
+  <meta property="og:image:width" content="240">
+  <meta property="og:image:height" content="135">
+  <meta property="og:image:alt" content="MD-Synth boot splash: a moth mark with the name and version">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MD-Synth — wavetable synth for M5Stack Cardputer ADV">
+  <meta name="twitter:description" content="Closed-source wavetable synth firmware for the M5Stack Cardputer ADV. Official binary only; no source code.">
+  <meta name="twitter:image" content="https://shard76-dark.github.io/MD-Synth-Cardputer-ADV/md-synth-splash.png">
+  <meta name="twitter:image:alt" content="MD-Synth boot splash: a moth mark with the name and version">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MD-Synth",
+    "applicationCategory": "MusicApplication",
+    "applicationSubCategory": "Synthesizer firmware",
+    "operatingSystem": "M5Stack Cardputer ADV (ESP32-S3)",
+    "softwareVersion": "0.2.0-rc1",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://github.com/shard76-dark/MD-Synth-Cardputer-ADV",
+    "downloadUrl": "https://github.com/shard76-dark/MD-Synth-Cardputer-ADV/releases/download/v0.2.0-rc1/MD-Synth-0.2.0-rc1-cfae955-idf-cardputer-adv.bin",
+    "description": "Wavetable synth firmware for the M5Stack Cardputer ADV. Official compiled binary only; source code is not published.",
+    "author": { "@type": "Person", "name": "Chris Kay" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #121416;
+      --panel: #1b1e21;
+      --ink: #f3efe4;
+      --muted: #b7b1a4;
+      --amber: #f5a624;
+      --line: #2c3136;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.55 ui-sans-serif, system-ui, sans-serif;
+    }
+    a { color: var(--amber); }
+    a:hover { color: #ffd27a; }
+    header, main, footer { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 28px 0 8px; }
+    .bar { height: 4px; background: var(--amber); }
+    .hero {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px 0 8px;
+    }
+    .hero img {
+      width: 240px;
+      height: 135px;
+      background: #1a1c1e;
+      image-rendering: pixelated;
+    }
+    h1 { font-size: 2.4rem; line-height: 1.05; margin: 0 0 8px; letter-spacing: -0.03em; }
+    .kicker { color: var(--amber); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0; max-width: 42rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; }
+    ul { padding-left: 1.15rem; }
+    li { margin: 0.35rem 0; }
+    code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 0;
+      list-style: none;
+    }
+    .grid li {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 0;
+    }
+    .grid strong { display: block; color: var(--amber); font-size: 0.92rem; }
+    ol.steps { padding-left: 1.2rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+    .links a {
+      text-decoration: none;
+      border: 1px solid var(--amber);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .links a:hover { background: var(--amber); color: #1a1204; }
+    .note {
+      background: var(--panel);
+      border: 1px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 18px 0 0;
+    }
+    .note strong { color: var(--amber); }
+    .hash { word-break: break-all; }
+    footer { color: var(--muted); font-size: 0.9rem; padding: 28px 0 48px; }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <header>
+    <div class="hero">
+      <img src="md-synth-splash.png" width="240" height="135" alt="MD-Synth boot splash: a moth mark with the name and version">
+      <div>
+        <p class="kicker">M5Stack Cardputer ADV · ESP32-S3</p>
+        <h1>MD-Synth</h1>
+        <p class="lead">Wavetable synth firmware for the M5Stack Cardputer ADV. A one-channel MIDI sound module with an on-device editor, USB and BLE MIDI, and 38 factory presets. Official binary only — the source is not published.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Turn the volume down at first.</strong> This firmware can play through the Cardputer ADV speaker and the 3.5&nbsp;mm jack. It was called MothTrio until 27 November 2026.</p>
+    <p class="links">
+      <a href="https://github.com/shard76-dark/MD-Synth-Cardputer-ADV">GitHub repository</a>
+      <a href="https://github.com/shard76-dark/MD-Synth-Cardputer-ADV/releases/tag/v0.2.0-rc1">v0.2.0-rc1 release</a>
+      <a href="https://github.com/shard76-dark/MD-Synth-Cardputer-ADV/releases/download/v0.2.0-rc1/MD-Synth-0.2.0-rc1-cfae955-idf-cardputer-adv.bin">Download the .bin</a>
+    </p>
+  </header>
+  <main>
+    <h2>Features</h2>
+    <ul class="grid">
+      <li><strong>Three-layer voices</strong> Polyphony of 1–5 notes, or mono with legato and glide. Each note has three layers, and each layer has two wavetable oscillators, a sub, noise, a filter, and three envelopes.</li>
+      <li><strong>Wavetable oscillators</strong> Table and position, 32 warp modes, and unison 1–8 with detune, blend, width, range, pan and phase. Behaviour follows SHRUB's public guide; no SHRUB data is included.</li>
+      <li><strong>Filter and modulation</strong> State-variable filter (low-pass, high-pass and band-pass at 12/24 dB, notch and peak, with drive and mix), two LFOs, four macros, and an eight-slot mod matrix.</li>
+      <li><strong>Effects</strong> Drive, bit crush, chorus, flanger, phaser, delay, reverb, three-band EQ, compressor, and a safety limiter.</li>
+      <li><strong>Presets</strong> 38 factory sounds: 22 originals plus 16 original FM patches in the FM-1 category. Load and save on the SD card under <code>/mothtrio/presets</code>.</li>
+      <li><strong>USB and BLE MIDI</strong> Both can run at once. The USB name and the Bluetooth name are <code>MD-Synth</code>. Every parameter is on 14-bit NRPN; CC 0–31 are 14-bit pairs.</li>
+      <li><strong>AUTO quality</strong> A CPU budget thins unison first, then fades the oldest note when the load is too high, so a heavy patch stays clean.</li>
+      <li><strong>On-device editor</strong> Pages for preset, play, voice, layer, oscillators, filter, envelopes, LFOs, matrix, effects and MIDI, all from the Cardputer keyboard.</li>
+    </ul>
+
+    <h2>0.2.0-rc1</h2>
+    <p>This is the image to flash. It is 1,203,264 bytes, SHA-256 <code class="hash">2e09170f1615db355c13af452b04521931cd9923237ef372f711cc0370bf9f7c</code>. It is a plain ESP32-S3 application image (the file starts with <code>E9</code>) and does not include a bootloader or a partition table. It is the build installed in M5Launcher slot <code>0x2B0000</code> on the author's Cardputer ADV. USB enumerated as MD-Synth, and BLE MIDI paired and unpaired from a PC. A full play-through, and pairing from an MPC Live II, have not yet been confirmed for this build.</p>
+    <ul class="grid">
+      <li><strong>New name</strong> MothTrio is now MD-Synth, including the boot splash, USB product string, and BLE advertisement. The SD folder is still <code>/mothtrio/</code> so older presets still load.</li>
+      <li><strong>BLE pairing</strong> Just Works, with bonding and up to three stored bonds. Forget an old failed bond before you pair this build.</li>
+    </ul>
+
+    <h2>Flash it</h2>
+    <p>Install <a href="https://github.com/shard76-dark/MD-Synth-Cardputer-ADV/releases/download/v0.2.0-rc1/MD-Synth-0.2.0-rc1-cfae955-idf-cardputer-adv.bin">MD-Synth-0.2.0-rc1-cfae955-idf-cardputer-adv.bin</a> from <a href="https://github.com/bmorcelli/Launcher">M5Launcher</a>. Use a free slot so MothDeck or TinyTalk stays where it is.</p>
+    <ol class="steps">
+      <li>Copy the application image (the file that starts with <code>E9</code>) to a FAT32 microSD card. Check the SHA-256 above. Do not install a full-flash image or a partition table from Launcher.</li>
+      <li>Boot Launcher, press Enter on its splash, open the SD browser, and install that file.</li>
+      <li>The next boot that starts this slot shows the MD-Synth splash for about 1.8 seconds, or until you press a key, then the PRESET page.</li>
+    </ol>
+    <p>To get back to Launcher, power off and power on, and press a key during the Launcher start screen. The firmware only lives in the slot Launcher put it in.</p>
+
+    <h2>On the keyboard</h2>
+    <ul>
+      <li><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd> move through PRESET, PLAY, VOICE, LAYER, OSC A, OSC B, SUB+NOISE, FILTER, ENV1–3, LFO+MACRO, MATRIX, FX, and MIDI.</li>
+      <li><kbd>;</kbd> / <kbd>.</kbd> move up and down. <kbd>,</kbd> / <kbd>/</kbd> change the value (<kbd>Shift</kbd> for a coarse step). <kbd>Del</kbd> resets to the default.</li>
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> edit one layer; <kbd>0</kbd> edits all three.</li>
+      <li>On PRESET, <kbd>Enter</kbd> loads, <kbd>,</kbd> / <kbd>/</kbd> jump category, and <kbd>s</kbd> saves to the SD card.</li>
+      <li>On PLAY, the two letter rows are a piano, <kbd>z</kbd> / <kbd>x</kbd> change octave, and <kbd>Space</kbd> toggles sustain.</li>
+      <li>The <kbd>`</kbd> key or the G0 button stops all sound.</li>
+    </ul>
+
+    <h2>BLE MIDI</h2>
+    <p>The device advertises as <strong>MD-Synth</strong> with the standard BLE-MIDI service. Pairing is Just Works — there is no PIN. It can keep three bonds, and it will accept a repeat pair if the host has forgotten its keys. USB MIDI and BLE MIDI can run at the same time; either can be switched off on the MIDI page.</p>
+    <p>If an older build would not pair, forget that bond first. On an Akai MPC Live II, open MIDI settings → Bluetooth, pair <strong>MD-Synth</strong>, and play pads on its channel.</p>
+  </main>
+  <footer>
+    <p>Copyright 2026 Chris Kay. All rights reserved. The official binary is free to use on a Cardputer ADV you own; the source code is not published. Third-party notices ship with the release. Firmware for the M5Stack Cardputer ADV (ESP32-S3).</p>
+  </footer>
+</body>
+</html>
