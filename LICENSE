@@ -1,0 +1,18 @@
+MD-Synth firmware binary
+Copyright (c) 2026 Chris Kay. All rights reserved.
+
+The compiled firmware binary published in this repository and its GitHub
+Releases may be downloaded and used, free of charge, on M5Stack Cardputer ADV
+hardware that you own.
+
+All other rights are reserved. No licence is granted to the source code, which
+is not published and will not be provided. You may not copy the firmware except
+as needed to install the official binary, and you may not modify it, distribute
+modified versions, or create derivative works.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+Third-party components linked into the binary keep their own licences. Their
+notices are in NOTICE, which is shipped with the release.

@@ -1,0 +1,78 @@
+MD-Synth — third-party notices
+Copyright (c) 2026 Chris Kay. All rights reserved. (MD-Synth's own code: see LICENSE.)
+
+This file covers the published release image (a pure ESP-IDF build, no Arduino).
+Each component below keeps its own licence. Ship this file with the binary.
+No LGPL code is linked into this image.
+
+---------------------------------------------------------------------------
+MothDeck 1.2.15 / MothOS — MIT. Copyright (c) 2024 MothSynths.
+(Board pin map, instrument manifest format, and the moth mark on the boot splash,
+taken from MothDeck.)
+
+Inter (font) — SIL Open Font License 1.1. Copyright (c) 2016 The Inter Project
+Authors. Only the rendered 1-bit pixels of the word "MD-Synth" on the boot
+splash are in the image; no font data is included.
+
+M5Unified, M5GFX, M5Cardputer — MIT. Copyright (c) 2021 M5Stack.
+(No M5 code is linked. The drivers use facts taken from them: the
+Cardputer ADV keyboard legends and TCA8418 matrix remap, the ST7789V2 panel
+geometry and register values, the ES8311 bring-up order.)
+
+FreeRTOS kernel — MIT. Copyright (c) Amazon.com, Inc. or its affiliates.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+---------------------------------------------------------------------------
+LovyanGFX (inside M5GFX) — FreeBSD (BSD-2-Clause). Copyright (c) 2020 lovyan03.
+(ST7789 init values and rotation/offset maths the panel driver follows.)
+Adafruit GFX classic 5x7 font (glcdfont) — BSD. Copyright (c) 2012 Adafruit Industries.
+(Font bitmap data, with its licence header retained in the private source.)
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+  1. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED. IN NO EVENT SHALL THE
+  COPYRIGHT HOLDERS OR CONTRIBUTORS BE LIABLE FOR ANY DAMAGES ARISING IN ANY
+  WAY OUT OF THE USE OF THIS SOFTWARE.
+
+newlib C library — BSD-style licences of its contributors (Red Hat and others).
+FatFs, lwIP, wpa_supplicant and TinyUSB are not linked.
+
+---------------------------------------------------------------------------
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0):
+  ESP-IDF 5.5 components (drivers, heap, vfs, nvs, esp_timer, spi_flash, ...),
+  Copyright (c) Espressif Systems (Shanghai) Co., Ltd.
+  Apache NimBLE BLE host (Apache Software Foundation), used directly.
+  Mbed TLS crypto (Arm Limited and contributors), pulled in by NimBLE.
+
+---------------------------------------------------------------------------
+Espressif binary libraries (BT controller, PHY, coexistence; no Wi-Fi):
+  Copyright (c) Espressif Systems. Distributed in binary form under
+  Espressif's licence, for use with Espressif chips only.
+
+---------------------------------------------------------------------------
+GCC runtime (libgcc, libstdc++): GPL-3.0 WITH the GCC Runtime Library
+Exception 3.1, which permits closed binaries. No source-release obligation
+is created for MD-Synth.
